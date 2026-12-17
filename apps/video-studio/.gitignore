@@ -1,0 +1,9 @@
+VIDEO-STUDIO/RAW/
+VIDEO-STUDIO/REFERENCE/
+VIDEO-STUDIO/OUTPUT/
+remotion-studio/public/
+remotion-studio/node_modules/
+remotion-studio/out/
+.venv/
+__pycache__/
+*.pyc

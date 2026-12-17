@@ -12,3 +12,4 @@ If you discover a security vulnerability in any application in this repository, 
   - `apps/topspot`: Stripe webhook signature verification, PostgreSQL advisory/row-level locks for payment idempotency, SSRF DNS validation rejecting private IP ranges, Cloudflare Turnstile verification, and daily-salted IP click hashing.
   - `apps/ai-trading-agent`: Paper-trading-only default (`LIVE_TRADING_ENABLED=false`), deterministic risk limit clamps, and strict non-negative cash enforcement.
   - `apps/reelframe-ai`: Local-first IndexedDB storage; video assets stay in the browser unless explicitly submitted to configured Gemini endpoints.
+  - `apps/video-studio`: 100% local rendering via Remotion, FFmpeg, OpenCV, and `faster-whisper`; raw/reference media directories remain read-only and gitignored.

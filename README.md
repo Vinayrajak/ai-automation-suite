@@ -17,6 +17,7 @@ A unified, production-focused monorepo of full-stack AI applications and workflo
 | **[`apps/yashvi-social-sync`](apps/yashvi-social-sync)** | Cloud Instagram Reels → YouTube Shorts Sync | Next.js 16, TypeScript, PostgreSQL, Vercel Schedules, Vitest | AES-256-GCM encrypted OAuth tokens, DB-backed idempotency locks, chunked YouTube resumable uploads | [README](apps/yashvi-social-sync/README.md) |
 | **[`apps/topspot`](apps/topspot)** | Transparent Pay-to-Rank Live Leaderboard | Next.js 15, Drizzle ORM, PostgreSQL, Stripe, Turnstile, Vitest | Dynamic SQL `ROW_NUMBER()` ranking, SSE live ticker, row-level locked idempotent webhooks, SSRF DNS guard | [README](apps/topspot/README.md) |
 | **[`apps/reelframe-ai`](apps/reelframe-ai)** | Video-to-Image Extraction & Ad Cleanup Studio | React 19, TypeScript, Vite 6, Tailwind v4, Google Gemini Vision | Local-first IndexedDB storage, perceptual scene detection, canvas inpainting, 4:5 (1080×1350) ZIP export | [README](apps/reelframe-ai/README.md) |
+| **[`apps/video-studio`](apps/video-studio)** | Local Programmatic Video Production Studio | Remotion, React, TypeScript, Python, FFmpeg, OpenCV, `faster-whisper` | Code-driven motion graphics, NVENC/x264 rendering, scene/palette analysis, procedural audio & ducking | [README](apps/video-studio/README.md) |
 
 ---
 
@@ -29,6 +30,7 @@ ai-automation-suite/
 │   ├── ai-trading-agent/         # FastAPI backend + React/Vite trading dashboard
 │   ├── reelframe-ai/             # Client-first multimodal video frame studio
 │   ├── topspot/                  # Real-time PostgreSQL + Stripe leaderboard app
+│   ├── video-studio/             # Remotion + FFmpeg/OpenCV/Whisper video studio
 │   └── yashvi-social-sync/       # Automated IG Reels -> YT Shorts cloud pipeline
 ├── CONTRIBUTING.md
 ├── LICENSE
@@ -53,6 +55,7 @@ Each application is self-contained with its own dependency manifest and `.env.ex
    - [Yashvi Social Sync](apps/yashvi-social-sync/README.md)
    - [TopSpot Leaderboard](apps/topspot/README.md)
    - [ReelFrame AI](apps/reelframe-ai/README.md)
+   - [Autonomous AI Video Studio](apps/video-studio/README.md)
 
 ---
 
@@ -64,6 +67,7 @@ Each application is self-contained with its own dependency manifest and `.env.ex
 | `apps/yashvi-social-sync` | `tsc --noEmit` & `eslint` passed | `vitest`: **14 / 14 passed** | `next build` passed |
 | `apps/topspot` | `tsc --noEmit` passed | `vitest`: **33 / 33 passed** (incl. PGlite concurrency) | `next build` passed |
 | `apps/reelframe-ai` | `tsc --noEmit` passed | — | `vite build` passed |
+| `apps/video-studio` | `tsc --noEmit` & `py_compile` passed | `python -m studio.cli --help` passed | Local Remotion + FFmpeg pipeline |
 
 ---
 

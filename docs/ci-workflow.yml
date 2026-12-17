@@ -88,3 +88,26 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e .
           pytest trading/tests/test_trading_system.py -v
+
+  video-studio:
+    name: Autonomous AI Video Studio (Remotion + Python)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: apps/video-studio/remotion-studio/package-lock.json
+      - name: Typecheck Remotion Studio
+        working-directory: apps/video-studio/remotion-studio
+        run: |
+          npm ci
+          npm run typecheck
+      - name: Compile-check Python studio modules
+        working-directory: apps/video-studio
+        run: |
+          python -m py_compile studio/*.py
