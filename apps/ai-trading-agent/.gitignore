@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.sqlite
+.env
+trading/repositories/
+trading/database/*.db
+frontend/node_modules/
+frontend/dist/
+.pytest_cache/
